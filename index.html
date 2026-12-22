@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiet Video Prompt Studio — 安静视频提示词工作室</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Quiet Video Prompt Studio</h1>
+      <p class="subtitle" id="subtitle">安静电影感 AI 视频提示词工作室</p>
+    </div>
+    <div class="topbar-actions">
+      <button id="langToggle" class="btn-ghost" type="button">EN / 中文</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- 左侧：手动工作台（与 Agent 共用同一套页面方法） -->
+    <section class="studio panel">
+      <div class="section-head">
+        <h2 id="sceneHeading">1. 选择安静场景</h2>
+        <button id="randomizeBtn" class="btn-ghost" type="button">随机组合</button>
+      </div>
+      <div id="sceneGrid" class="scene-grid" role="group" aria-label="Scenes"></div>
+
+      <h2 id="optionsHeading">2. 镜头与氛围参数</h2>
+      <div class="options-grid">
+        <label>
+          <span id="perspectiveLabel">视角</span>
+          <select id="optPerspective">
+            <option value="first_person">第一人称</option>
+            <option value="third_person">第三人称</option>
+          </select>
+        </label>
+        <label>
+          <span id="lightingLabel">光线</span>
+          <select id="optLighting">
+            <option value="morning">清晨</option>
+            <option value="dusk">黄昏</option>
+            <option value="warm_night">夜晚暖光</option>
+          </select>
+        </label>
+        <label>
+          <span id="soundLabel">声音</span>
+          <select id="optSound">
+            <option value="ambient">环境音</option>
+            <option value="silent">无声</option>
+            <option value="distant_bell">远处钟声</option>
+          </select>
+        </label>
+        <label>
+          <span id="durationLabel">时长</span>
+          <select id="optDuration">
+            <option value="5s">5s</option>
+            <option value="10s" selected>10s</option>
+            <option value="20s">20s</option>
+          </select>
+        </label>
+        <label>
+          <span id="aspectLabel">画幅</span>
+          <select id="optAspect">
+            <option value="16:9">16:9</option>
+            <option value="9:16">9:16</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="action-row">
+        <button id="composeBtn" class="btn-primary" type="button">生成提示词</button>
+        <button id="copyBtn" class="btn-ghost" type="button">一键复制英文提示词</button>
+      </div>
+
+      <div class="output-block">
+        <h3>English Video Prompt</h3>
+        <pre id="enPromptOutput" class="prompt-box"></pre>
+        <h3 id="zhNoteTitle">中文画面与声音说明</h3>
+        <p id="zhNoteOutput" class="note-box"></p>
+      </div>
+    </section>
+
+    <!-- 右侧：官方 Agentic Web runtime 的 Agent 协作导演台（BYOK） -->
+    <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
+      <div class="section-head">
+        <h2 id="assistant-heading">Agent 协作导演台 · Ask the Studio</h2>
+        <span class="badge">5 Agents</span>
+      </div>
+      <p class="muted small">
+        用一句话描述想要的安静画面（如“下雪的车站，一杯热茶”），前台 Agent 将调度场景、镜头、声音与组合 Agent，
+        直接操作左侧工作台并生成提示词。Describe a quiet moment in one sentence and the agent team will set up the studio for you.
+      </p>
+      <p class="assistant-note muted small">
+        Your messages and this page's data go to the LLM provider you choose in the settings below,
+        using your own API key (BYOK). Nothing here can spend money or send anything on your behalf.
+      </p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the studio on the left directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+  <script type="module" src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "quiet_video_studio"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

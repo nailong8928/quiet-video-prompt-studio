@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "quiet_video_studio",
+        "front_desk"
+      ],
+      "front_man": "front_desk",
+      "network": "quiet_video_studio",
+      "url": "quiet_video_studio"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}
